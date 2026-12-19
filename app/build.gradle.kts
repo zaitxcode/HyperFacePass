@@ -10,17 +10,17 @@ val signingProps = Properties().apply {
 }
 
 android {
-    namespace = "com.way.facebiometricfix"
+    namespace = "com.zaitxcode.hyperfacepass"
     compileSdk {
         version = release(37)
     }
 
     defaultConfig {
-        applicationId = "com.way.facebiometricfix"
+        applicationId = "com.zaitxcode.hyperfacepass"
         minSdk = 35
         targetSdk = 37
-        versionCode = 5
-        versionName = "3.0"
+        versionCode = 1
+        versionName = "1.0-alpha01"
 
     }
 

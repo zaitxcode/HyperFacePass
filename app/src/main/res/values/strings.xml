@@ -1,4 +1,4 @@
 <resources>
-    <string name="app_name">FaceBiometricFix</string>
-    <string name="xposed_description">将 ColorOS 人脸传感器强度修正为标准 Class3 强度，使人脸解锁可用于 BiometricPrompt，作者：WAYYYAW（github）</string>
+    <string name="app_name">HyperFacePass</string>
+    <string name="xposed_description">Fix face sensor strength to standard Class 3 for BiometricPrompt on ColorOS and Xiaomi HyperOS, by zaitxcode</string>
 </resources>

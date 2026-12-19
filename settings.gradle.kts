@@ -33,5 +33,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "FaceBiometricFix"
+rootProject.name = "HyperFacePass"
 include(":app")

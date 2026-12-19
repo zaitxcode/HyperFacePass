@@ -1,4 +1,4 @@
-package com.way.facebiometricfix
+package com.zaitxcode.hyperfacepass
 
 import android.os.Build
 import android.util.Log
@@ -56,13 +56,13 @@ class MainHook : XposedModule() {
     private var currentOemConfig: OemConfig? = null
 
     override fun onSystemServerStarting(param: XposedModuleInterface.SystemServerStartingParam) {
-        logInfo("FaceBiometricFix: Starting hook installation in system_server...")
+        logInfo("HyperFacePass: Starting hook installation in system_server...")
         detectAndInstallHooks(param.classLoader)
     }
 
     override fun onHotReloading(param: XposedModuleInterface.HotReloadingParam): Boolean {
         APP_PRE_AUTH_PACKAGE.remove()
-        logInfo("FaceBiometricFix: Hot reloading biometrics hooks in system_server...")
+        logInfo("HyperFacePass: Hot reloading biometrics hooks in system_server...")
         return true
     }
 
@@ -344,7 +344,7 @@ class MainHook : XposedModule() {
     private val faceStrengthCheckHooker = XposedInterface.Hooker { _ -> false }
 
     companion object {
-        private const val TAG = "FaceBiometricFix"
+        private const val TAG = "HyperFacePass"
         private const val STRONG_AUTHENTICATORS = 15
         private const val WEAK_AUTHENTICATORS = 255
         private const val HOOK_ID_PRE_AUTH_CONTEXT = "hook_pre_auth_context"

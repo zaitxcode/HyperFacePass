@@ -1,6 +1,6 @@
 # The libxposed loader instantiates this class from META-INF/xposed/java_init.list.
 -dontwarn io.github.libxposed.annotation.**
--keep,allowoptimization public class com.way.facebiometricfix.MainHook {
+-keep,allowoptimization public class com.zaitxcode.hyperfacepass.MainHook {
     public <init>();
 }
 
