@@ -1,69 +1,70 @@
 # FaceBiometricFix
 
-一个面向 ColorOS（OPPO/一加/真我）的 [Xposed](https://github.com/rovo89/XposedBridge) / LSPosed 模块，用于修正系统人脸传感器上报的非标准强度值（`4095`），使其被识别为标准 Class 3（强认证）强度，从而让面容解锁能够正常用于应用的 `BiometricPrompt`。
+An [Xposed](https://github.com/rovo89/XposedBridge) / LSPosed module for **ColorOS (OPPO/OnePlus/Realme)** that corrects the non-standard face sensor strength value (`4095`) reported to the system, allowing it to be recognized as standard **Class 3 (Strong)** authentication strength. This enables face unlock to work properly with apps' `BiometricPrompt`.
 
-## 背景
+## Background
 
-Android中生物识别分为三个安全级，Class1(4095,最弱),Class2(255,弱)，Class3(15,强)
+Android classifies biometrics into three security tiers:
+- **Class 1 (4095, weakest)** - Convenience only
+- **Class 2 (255, weak)** - Weak authentication
+- **Class 3 (15, strong)** - Strong authentication
 
-ColorOS 的人脸传感器向 `system_server` 上报 `4095`。因此当普通应用通过 `BiometricPrompt` 请求 Class 3 强认证（如网银、密码管理器）甚至CLass2弱认证时，系统判定人脸强度不足（`STATUS_INSUFFICIENT_STRENGTH`），面容解锁不会被纳入可选认证方式。
+ColorOS face sensors report `4095` to `system_server`. As a result, when regular apps request Class 3 strong authentication (banking apps, password managers) or even Class 2 weak authentication via `BiometricPrompt`, the system determines the face strength is insufficient (`STATUS_INSUFFICIENT_STRENGTH`), and face unlock is not offered as an authentication option.
 
-## 功能
+## Features
 
-- 在 `system_server` 中hook `PreAuthInfo` 的资格预检流程，将普通应用请求的 `4095` 人脸强度修改为标准 Class 3 强度（15）。
-- 仅影响普通 App 的预检调用链，`SystemUI`、系统锁屏等路径仍保持 ColorOS 原生实现不变。
-- 排除 `com.coloros.codebook` 等系统应用，(尽量)避免影响系统自带的认证判定。
+- Hooks the `PreAuthInfo` eligibility pre-check flow in `system_server`, modifying the `4095` face strength requested by regular apps to standard Class 3 strength (15).
+- Only affects regular app pre-check call chains; `SystemUI`, system lock screen, and other paths retain ColorOS native implementation.
+- Excludes `com.coloros.codebook` and other system apps to avoid affecting system-built-in authentication decisions.
 
-## 工作原理
-
-
+## How It Works
 
 1. **`com.android.server.biometrics.PreAuthInfo#getStatusForBiometricAuthenticator`**
-   `system_server` 内部执行强度判定时无法可靠取得原始调用者的 UID，因此利用 `PreAuthInfo` 的参数把调用上下文（`opPackageName`）记录到 `ThreadLocal` 中，供后续判定使用。
+   Since `system_server` cannot reliably obtain the original caller's UID during strength evaluation, this module uses `PreAuthInfo` parameters to record the calling context (`opPackageName`) into a `ThreadLocal`, making it available for subsequent strength checks.
 
 2. **`com.android.server.biometrics.Utils#isAtLeastStrength`**
-   当检测到处于普通 App 的预检查调用链、传感器强度为 `4095`、且请求的是强认证（`15`）或弱认证（`255`）时，直接返回 `true`；其余所有路径沿用 ColorOS 原生实现。
+   When detecting a regular app's pre-check call chain, sensor strength of `4095`, and a request for strong (`15`) or weak (`255`) authentication, it returns `true` directly. All other paths fall back to ColorOS native implementation.
 
-## 兼容性
+## Compatibility
 
-- 系统：ColorOS（OPPO / 一加 / 真我），LSPosed。
-- 框架要求：需支持现代 `libxposed API 102`（`io.github.libxposed:api:102.0.0`）的 LSPosed 框架。
-- 构建环境：AGP 9.3.2、Gradle 9.5.0、compileSdk 36、minSdk 35、targetSdk 36。
-- 仅在 oneplus ace3v + coloros 16 测试通过
+- **OS**: ColorOS (OPPO / OnePlus / Realme), LSPosed.
+- **Framework**: Requires LSPosed framework supporting modern `libxposed API 102` (`io.github.libxposed:api:102.0.0`).
+- **Build Environment**: AGP 9.3.2, Gradle 9.5.0, compileSdk 36, minSdk 35, targetSdk 36.
+- **Tested on**: OnePlus Ace3V + ColorOS 16.
 
-## 构建
+## Build
 
 ```bash
 ./gradlew :app:assembleRelease
 ```
 
-或直接使用 Android Studio 打开项目。
+Or open the project directly in Android Studio.
 
-生成的 APK 位于 `app/build/outputs/apk/release/`。
+The generated APK is located at `app/build/outputs/apk/release/`.
 
-## 安装与使用
+## Installation & Usage
 
-1. 安装编译出的 APK（可能需关闭系统签名校验或使用支持的方式安装模块 APK）。
-2. 在 LSPosed 中启用本模块（固定作用域已声明为系统框架 `system`）。
-3. 首次启用请重启系统；后续覆盖更新模块支持 `system_server` 热重载（`autoHotReload=true`），无需再次重启。
-4. 在任意使用 `BiometricPrompt` 的应用中即可看到面容解锁选项。
+1. Install the compiled APK (may require disabling system signature verification or using a supported module installation method).
+2. Enable the module in LSPosed (fixed scope declared as system framework `system`).
+3. Reboot the system on first enable; subsequent module updates support `system_server` hot reload (`autoHotReload=true`), no reboot needed.
+4. Face unlock will now appear as an option in any app using `BiometricPrompt`.
 
-## 说明与免责声明
+## Notes & Disclaimer
 
-- 本模块通过 Hook 系统进程实现，存在风险，请掌握基本救砖操作；
-- **Vibe Coding**而成，能用就行；
-- 不同 ColorOS 版本的系统内部实现可能有所差异，如失效可查看 Xposed 日志（Tag：`FaceBiometricFix`）定位原因。
-- 本项目仅供学习研究使用，请自行评估风险。
+- This module hooks system processes and carries risks; please be familiar with basic recovery/brick-rescue procedures.
+- **Vibe Coded** — it works, that's what matters.
+- Different ColorOS versions may have varying internal implementations; if it stops working, check Xposed logs (Tag: `FaceBiometricFix`) to diagnose.
+- This project is for educational/research purposes only; assess risks yourself.
 
-## 许可证
+## License
 
-本项目基于 [GNU General Public License v3.0](LICENSE) 开源发布。
+This project is licensed under the [GNU General Public License v3.0](LICENSE).
 
-## CI 自动构建与发布
+## CI Auto Build & Release
 
-项目通过 [GitHub Actions](.github/workflows/build-release.yml) 在推送时自动构建：
+The project uses [GitHub Actions](.github/workflows/build-release.yml) for automatic builds on push:
 
-- **推送到 `main` 分支**：自动构建 Release APK（以 debug 密钥签名），并作为构建产物（Artifact）上传，可在 Actions 页面下载。
-- **推送 `v*` 标签**（如 `v1.0.0`）：自动构建、签名，并创建 GitHub Release 附上 APK。
+- **Push to `main` branch**: Automatically builds Release APK (signed with debug key) and uploads as build artifact, downloadable from Actions page.
+- **Push `v*` tag** (e.g., `v1.0.0`): Automatically builds, signs, and creates a GitHub Release with the APK attached.
 
-使用方法：在仓库页面点击 *Create a new release*，输入类似 `v1.0.0` 的标签，即可触发自动构建并生成 Release。
+Usage: On the repository page, click *Create a new release*, enter a tag like `v1.0.0` to trigger auto-build and release creation.

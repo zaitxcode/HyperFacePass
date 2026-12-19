@@ -12,15 +12,15 @@ val signingProps = Properties().apply {
 android {
     namespace = "com.way.facebiometricfix"
     compileSdk {
-        version = release(36)
+        version = release(37)
     }
 
     defaultConfig {
         applicationId = "com.way.facebiometricfix"
         minSdk = 35
-        targetSdk = 36
-        versionCode = 4
-        versionName = "2.1"
+        targetSdk = 37
+        versionCode = 5
+        versionName = "3.0"
 
     }
 
@@ -35,7 +35,11 @@ android {
 
     buildTypes {
         release {
-            signingConfig = signingConfigs.getByName("release")
+            // Only apply signing config if keystore exists (CI provides it via secrets)
+            // For local builds without signing.properties, build unsigned APK
+            if (rootProject.file("signing.properties").exists()) {
+                signingConfig = signingConfigs.getByName("release")
+            }
             optimization {
                 enable = true
             }
