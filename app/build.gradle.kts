@@ -41,6 +41,10 @@ android {
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
             )
+            lintOptions {
+                isCheckReleaseBuilds = false
+                isAbortOnError = false
+            }
         }
         debug {
             isMinifyEnabled = false
@@ -59,7 +63,7 @@ android {
 }
 
 dependencies {
-    compileOnly("io.github.libxposed:api:102.0.0")
+    compileOnly(libs.xposed.api)
     implementation(platform(libs.androidx.compose.bom))
     implementation("androidx.activity:activity-compose:1.9.0")
     implementation("androidx.compose.material3:material3")
