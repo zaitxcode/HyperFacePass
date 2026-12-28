@@ -10,18 +10,16 @@ val signingProps = Properties().apply {
 }
 
 android {
+    compileSdk = 35
+
     namespace = "com.zaitxcode.hyperfacepass"
-    compileSdk {
-        version = release(37)
-    }
 
     defaultConfig {
         applicationId = "com.zaitxcode.hyperfacepass"
         minSdk = 35
-        targetSdk = 37
-        versionCode = 1
-        versionName = "1.0-alpha01"
-
+        targetSdk = 35
+        versionCode = 2
+        versionName = "1.0-beta02"
     }
 
     signingConfigs {
@@ -35,22 +33,37 @@ android {
 
     buildTypes {
         release {
-            // Only apply signing config if keystore exists (CI provides it via secrets)
-            // For local builds without signing.properties, build unsigned APK
             if (rootProject.file("signing.properties").exists()) {
                 signingConfig = signingConfigs.getByName("release")
             }
-            optimization {
-                enable = true
-            }
+            isMinifyEnabled = false
+            proguardFiles(
+                getDefaultProguardFile("proguard-android-optimize.txt"),
+                "proguard-rules.pro"
+            )
+        }
+        debug {
+            isMinifyEnabled = false
         }
     }
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_11
         targetCompatibility = JavaVersion.VERSION_11
     }
+    buildFeatures {
+        compose = true
+    }
+    composeOptions {
+        kotlinCompilerExtensionVersion = "1.5.10"
+    }
 }
 
 dependencies {
     compileOnly("io.github.libxposed:api:102.0.0")
+    implementation(platform(libs.androidx.compose.bom))
+    implementation("androidx.activity:activity-compose:1.9.0")
+    implementation("androidx.compose.material3:material3")
+    implementation("androidx.lifecycle:lifecycle-runtime-ktx:2.8.2")
+    implementation("androidx.preference:preference:1.1.1")
+    implementation("androidx.preference:preference-ktx:1.1.1")
 }

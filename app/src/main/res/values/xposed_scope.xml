@@ -1,0 +1,12 @@
+<resources>
+    <string-array name="xposed_scope">
+        <item>android</item>
+        <item>com.android.systemui</item>
+        <item>com.miui.guardprovider</item>
+        <item>com.miui.securitycenter</item>
+        <item>com.miui.securitymanager</item>
+        <item>com.miui.face</item>
+        <item>com.xiaomi.face</item>
+        <item>com.miui.keyguard</item>
+    </string-array>
+</resources>

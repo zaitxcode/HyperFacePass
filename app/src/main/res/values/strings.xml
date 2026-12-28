@@ -1,4 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">HyperFacePass</string>
-    <string name="xposed_description">Fix face sensor strength to standard Class 3 for BiometricPrompt on ColorOS and Xiaomi HyperOS, by zaitxcode</string>
+    <string name="xposed_description">يوفر تمثيل HyperFacePass الحيوي للـ Xposed لتمكين ميزات Face Unlock على أجهزة HyperOS.</string>
+
+    <string name="fluid_channel_name">HyperFacePass</string>
+
+    <string name="warrant_title">طريقة الفتح</string>
+    <string name="key_trial_title">محاكاة المفتاح (Keystore)</string>
+    <string name="key_trial_summary">تمكين للتطبيقات المحمية بواسطة Keystore</string>
+    <string name="fluid_span_title">سحابة السيولة</string>
+    <string name="fluid_span_summary">تمكين دعم سحابة السيولة للـ Dynamic Island</string>
+    <string name="notification_setting_title">إعدادات الإشعارات</string>
+    <string name="notification_channel_name">HyperFacePass</string>
+
+    <string name="permission_request">يحتاج HyperFacePass إلى إذن الإشعارات</string>
+    <string name="permission_granted">تم إعطاء إذن الإشعارات</string>
+
+    <string-array name="warrant_entries">
+        <item>MAIV</item>
+        <item>LOOSE</item>
+        <item>STRICT</item>
+    </string-array>
+
+    <string-array name="warrant_values">
+        <item>MAIV</item>
+        <item>LOOSE</item>
+        <item>STRICT</item>
+    </string-array>
+
+    <string-array name="notification_entries">
+        <item>افتراضي</item>
+        <item>صامت</item>
+        <item>إيقاف</item>
+    </string-array>
+
+    <string-array name="notification_values">
+        <item>default</item>
+        <item>silent</item>
+        <item>off</item>
+    </string-array>
+
+    <string-array name="fluid_span_entries">
+        <item>Qر</item>
+        <item>M</item>
+        <item>طويل</item>
+    </string-array>
+
+    <string-array name="fluid_span_values">
+        <item>SHORT</item>
+        <item>MEDIUM</item>
+        <item>LONG</item>
+    </string-array>
+
+    <string-array name="key_trial_entries">
+        <item>MAIV</item>
+        <item>LOOSE</item>
+        <item>STRICT</item>
+    </string-array>
+
+    <string-array name="key_trial_values">
+        <item>OFF</item>
+        <item>LOOSE</item>
+        <item>STRICT</item>
+    </string-array>
+
+    <string name="off">MAIV</string>
 </resources>

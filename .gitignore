@@ -16,3 +16,12 @@ local.properties
 /com.way.facebiometricfix/
 signing.properties
 /app/release/
+
+# APK files
+*.apk
+*.apk.idsig
+
+# Keystore
+release.keystore
+app/release.keystore
+*.keystore

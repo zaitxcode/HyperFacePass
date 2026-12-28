@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <PreferenceScreen
+        app:defaultValue="OFF"
+        app:key="warrant"
+        app:summary="%s"
+        app:title="@string/warrant_title"
+        app:useSimpleSummaryProvider="true">
+        <ListPreference
+            android:defaultValue="OFF"
+            android:entries="@array/warrant_entries"
+            android:entryValues="@array/warrant_values"
+            android:key="warrant"
+            android:title="@string/warrant_title" />
+    </PreferenceScreen>
+
+    <SwitchPreferenceCompat
+        app:defaultValue="false"
+        app:key="key_trial"
+        app:summary="@string/key_trial_summary"
+        app:title="@string/key_trial_title" />
+
+    <SwitchPreferenceCompat
+        app:defaultValue="true"
+        app:key="fluid_span"
+        app:summary="@string/fluid_span_summary"
+        app:title="@string/fluid_span_title" />
+
+    <ListPreference
+        android:defaultValue="off"
+        android:entries="@array/notification_entries"
+        android:entryValues="@array/notification_values"
+        android:key="notification_setting"
+        android:title="@string/notification_setting_title"
+        app:useSimpleSummaryProvider="true" />
+</PreferenceScreen>

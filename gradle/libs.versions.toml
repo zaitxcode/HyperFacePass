@@ -1,5 +1,11 @@
 [versions]
-agp = "9.5.3"
+agp = "8.4.0"
+androidxComposeBom = "2024.10.00"
+kotlin = "1.9.24"
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }
+kotlin-android = { id = "org.jetbrains.kotlin.android", version.ref = "kotlin" }
+
+[libraries]
+androidx-compose-bom = { module = "androidx.compose:compose-bom", version.ref = "androidxComposeBom" }
