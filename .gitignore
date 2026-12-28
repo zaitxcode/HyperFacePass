@@ -25,3 +25,4 @@ signing.properties
 release.keystore
 app/release.keystore
 *.keystore
+release.jks
